@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>NequiBotGV - Generador</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Fuente Manrope -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .formulario {
+      background: #111;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 128, 255, 0.4);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .titulo {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #0044cc, #00bfff);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      margin-bottom: 20px;
+      text-shadow: 0px 0px 15px rgba(0, 191, 255, 0.8);
+    }
+
+    .input-campo {
+      width: 90%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid #444;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #222;
+      color: #fff;
+    }
+
+    .boton {
+      margin-top: 10px;
+      padding: 14px;
+      width: 90%;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      color: #fff;
+    }
+
+    .boton:hover {
+      opacity: 0.9;
+    }
+
+    .boton-descargar {
+      background: linear-gradient(90deg, #1976d2, #2196f3);
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      margin: 20px auto;
+      background: #fff;
+      display: none;
+      transform-origin: top left;
+    }
+
+    .container img {
+      width: 100%;
+      display: block;
+    }
+
+    /* TEXTO SOBRE EL COMPROBANTE – COLOR NEGRO */
+    .input-overlay {
+      position: absolute;
+      background: transparent;
+      border: none;
+      font-size: 15.5px;
+      color: #000;
+      font-weight: 500;
+      text-align: left;
+      outline: none;
+      pointer-events: none;
+      line-height: 1.4;
+      white-space: normal;
+      word-wrap: break-word;
+    }
+
+    #nombre {
+      top: calc(413px * var(--escala));
+      left: calc(40px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #valor {
+      top: calc(463px * var(--escala));
+      left: calc(37px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #fecha {
+      top: calc(510px * var(--escala));
+      left: calc(40px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #bancolombia {
+      top: calc(555px * var(--escala));
+      left: calc(40px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #nequi {
+      top: calc(606px * var(--escala));
+      left: calc(37px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #referencia {
+      top: calc(650px * var(--escala));
+      left: calc(37px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #disponible {
+      top: calc(700px * var(--escala));
+      left: calc(40px * var(--escala));
+      width: calc(280px * var(--escala));
+    }
+
+    #verPantallaCompleta {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 20px;
+      font-size: 16px;
+      background: #1e88e5;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      z-index: 9999;
+    }
+
+    #cargando {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="formulario" id="pantalla">
+  <div class="titulo">NequiBotGV</div>
+
+  <input type="text" id="input-nombre" class="input-campo" placeholder="Nombre completo">
+  <input type="text" id="input-nequi" class="input-campo" placeholder="Número Bancolombia" maxlength="15">
+  <input type="text" id="input-valor" class="input-campo" placeholder="Valor en $">
+
+  <select id="formato" class="input-campo">
+    <option value="png">Formato: PNG</option>
+    <option value="jpg">Formato: JPG</option>
+  </select>
+
+  <button id="generar" class="boton boton-descargar">Generar Comprobante</button>
+</div>
+
+<div class="container" id="captura">
+  <img src="5.png" alt="Fondo">
+
+  <div id="nombre" class="input-overlay"></div>
+  <div id="valor" class="input-overlay"></div>
+  <div id="fecha" class="input-overlay"></div>
+  <div id="bancolombia" class="input-overlay">Bancolombia</div>
+  <div id="nequi" class="input-overlay"></div>
+  <div id="referencia" class="input-overlay"></div>
+  <div id="disponible" class="input-overlay">Disponible</div>
+</div>
+
+<button id="verPantallaCompleta">Ver en Pantalla Completa</button>
+<div id="cargando">Cargando...</div>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<script>
+document.getElementById('generar').addEventListener('click', async () => {
+  const nombre = inputNombre.value.trim();
+  const nequi = inputNequi.value.trim();
+  const valor = inputValor.value.trim();
+
+  if (!nombre || !nequi || !valor) {
+    alert("Todos los campos son obligatorios");
+    return;
+  }
+
+  cargando.style.display = 'block';
+  await document.fonts.ready;
+
+  const escala = Math.min(window.innerWidth / 390, 1);
+  captura.style.setProperty('--escala', escala);
+
+  pantalla.style.display = 'none';
+  captura.style.display = 'block';
+
+  document.getElementById('nombre').innerText = nombre;
+  document.getElementById('nequi').innerText = nequi;
+  document.getElementById('valor').innerText = `$ ${valor}`;
+  document.getElementById('referencia').innerText = 'M' + Math.floor(Math.random() * 1e8);
+  document.getElementById('fecha').innerText = new Date().toLocaleString('es-CO');
+
+  cargando.style.display = 'none';
+  verPantallaCompleta.style.display = 'block';
+
+  html2canvas(captura, { scale: 4 }).then(canvas => {
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL(`image/${formato.value}`);
+    link.download = `comprobante.${formato.value}`;
+    link.click();
+  });
+});
+
+const inputNombre = document.getElementById('input-nombre');
+const inputNequi = document.getElementById('input-nequi');
+const inputValor = document.getElementById('input-valor');
+const pantalla = document.getElementById('pantalla');
+const captura = document.getElementById('captura');
+const cargando = document.getElementById('cargando');
+const formato = document.getElementById('formato');
+const verPantallaCompleta = document.getElementById('verPantallaCompleta');
+</script>
+
+</body>
+</html>
